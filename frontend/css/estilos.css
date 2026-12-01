@@ -1,0 +1,11 @@
+/* Ajustes sobre o Bootstrap. */
+
+/* Mantém o conteúdo com altura mínima, para a página não "pular" ao carregar. */
+main {
+  min-height: 70vh;
+}
+
+/* Select de status dentro da tabela: largura confortável. */
+td .form-select {
+  min-width: 9rem;
+}
