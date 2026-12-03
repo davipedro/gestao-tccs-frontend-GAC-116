@@ -1,0 +1,71 @@
+// Menu de navegação comum a todas as páginas.
+const LINKS = [
+  { arquivo: 'index.html', texto: 'Dashboard' },
+  { arquivo: 'tccs.html', texto: 'TCCs' },
+  { arquivo: 'alunos.html', texto: 'Alunos' },
+  { arquivo: 'professores.html', texto: 'Professores' },
+  { arquivo: 'cursos.html', texto: 'Cursos' },
+  { arquivo: 'departamentos.html', texto: 'Departamentos' },
+  { arquivo: 'unidades-academicas.html', texto: 'Unidades Acadêmicas' },
+];
+
+function criarItemDoMenu(link, arquivoAtual) {
+  const item = document.createElement('li');
+  item.className = 'nav-item';
+
+  const anchor = document.createElement('a');
+  anchor.className = 'nav-link';
+  anchor.href = link.arquivo;
+  anchor.textContent = link.texto;
+  if (link.arquivo === arquivoAtual) {
+    anchor.classList.add('active');
+    anchor.setAttribute('aria-current', 'page');
+  }
+
+  item.append(anchor);
+  return item;
+}
+
+// Desenha o menu em <header id="menu"> e devolve o <main id="conteudo">,
+// onde cada página coloca o seu conteúdo.
+// arquivoAtual: nome do HTML da página, para destacar o item no menu.
+export function montarLayout(arquivoAtual) {
+  const menu = document.getElementById('menu');
+  menu.className = 'navbar navbar-expand-lg bg-body-tertiary border-bottom';
+
+  const container = document.createElement('div');
+  container.className = 'container';
+
+  const marca = document.createElement('a');
+  marca.className = 'navbar-brand';
+  marca.href = 'index.html';
+  marca.textContent = 'Gestão de TCCs';
+
+  const botao = document.createElement('button');
+  botao.className = 'navbar-toggler';
+  botao.type = 'button';
+  botao.setAttribute('data-bs-toggle', 'collapse');
+  botao.setAttribute('data-bs-target', '#itens-do-menu');
+  botao.setAttribute('aria-controls', 'itens-do-menu');
+  botao.setAttribute('aria-expanded', 'false');
+  botao.setAttribute('aria-label', 'Abrir menu');
+  const icone = document.createElement('span');
+  icone.className = 'navbar-toggler-icon';
+  botao.append(icone);
+
+  const colapso = document.createElement('div');
+  colapso.className = 'collapse navbar-collapse';
+  colapso.id = 'itens-do-menu';
+
+  const lista = document.createElement('ul');
+  lista.className = 'navbar-nav me-auto mb-2 mb-lg-0';
+  for (const link of LINKS) {
+    lista.append(criarItemDoMenu(link, arquivoAtual));
+  }
+
+  colapso.append(lista);
+  container.append(marca, botao, colapso);
+  menu.replaceChildren(container);
+
+  return document.getElementById('conteudo');
+}
