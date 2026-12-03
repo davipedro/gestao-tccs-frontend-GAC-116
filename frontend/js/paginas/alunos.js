@@ -1,14 +1,28 @@
-// Página provisória: será substituída pela tela de Alunos.
+// Listagem de alunos.
 import { montarLayout } from '../componentes/layout.js';
+import { montarListagem } from '../componentes/pagina-listagem.js';
+import { carregarComRelacoes, campoPorId } from '../dados/juncoes.js';
 
 const conteudo = montarLayout('alunos.html');
 
-const titulo = document.createElement('h1');
-titulo.className = 'h3';
-titulo.textContent = 'Alunos';
+// Busca os alunos e troca o ID do curso pelo nome.
+async function carregarAlunos(busca) {
+  const { itens, indices } = await carregarComRelacoes('alunos', busca, ['cursos']);
 
-const aviso = document.createElement('p');
-aviso.className = 'text-body-secondary';
-aviso.textContent = 'Em construção.';
+  return itens.map((aluno) => ({
+    ...aluno,
+    nomeDoCurso: campoPorId(indices.cursos, aluno.curso),
+  }));
+}
 
-conteudo.replaceChildren(titulo, aviso);
+montarListagem({
+  elemento: conteudo,
+  titulo: 'Alunos',
+  placeholderBusca: 'Buscar por nome ou matrícula...',
+  carregar: carregarAlunos,
+  colunas: [
+    { titulo: 'Nome', valor: (aluno) => aluno.nome },
+    { titulo: 'Matrícula', valor: (aluno) => aluno.matricula },
+    { titulo: 'Curso', valor: (aluno) => aluno.nomeDoCurso },
+  ],
+});

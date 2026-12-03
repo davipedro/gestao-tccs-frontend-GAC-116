@@ -1,14 +1,27 @@
-// Página provisória: será substituída pela tela de Professores.
+// Listagem de professores.
 import { montarLayout } from '../componentes/layout.js';
+import { montarListagem } from '../componentes/pagina-listagem.js';
+import { carregarComRelacoes, campoPorId } from '../dados/juncoes.js';
 
 const conteudo = montarLayout('professores.html');
 
-const titulo = document.createElement('h1');
-titulo.className = 'h3';
-titulo.textContent = 'Professores';
+// Busca os professores e troca o ID do departamento pelo nome.
+async function carregarProfessores(busca) {
+  const { itens, indices } = await carregarComRelacoes('professores', busca, ['departamentos']);
 
-const aviso = document.createElement('p');
-aviso.className = 'text-body-secondary';
-aviso.textContent = 'Em construção.';
+  return itens.map((professor) => ({
+    ...professor,
+    nomeDoDepartamento: campoPorId(indices.departamentos, professor.departamento),
+  }));
+}
 
-conteudo.replaceChildren(titulo, aviso);
+montarListagem({
+  elemento: conteudo,
+  titulo: 'Professores',
+  placeholderBusca: 'Buscar por nome...',
+  carregar: carregarProfessores,
+  colunas: [
+    { titulo: 'Nome', valor: (professor) => professor.nome },
+    { titulo: 'Departamento', valor: (professor) => professor.nomeDoDepartamento },
+  ],
+});
