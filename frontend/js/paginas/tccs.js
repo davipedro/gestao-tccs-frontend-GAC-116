@@ -1,4 +1,3 @@
-// Listagem de TCCs.
 import { montarLayout } from '../componentes/layout.js';
 import { montarListagem } from '../componentes/pagina-listagem.js';
 import { mostrarToast } from '../componentes/toast.js';
@@ -12,7 +11,6 @@ const conteudo = montarLayout('tccs.html');
 // antes da resposta, o mesmo elemento volta para a linha, ainda desabilitado.
 const emEnvio = new Map();
 
-// Busca os TCCs e troca os IDs de aluno e orientador pelos nomes.
 // Os cadastrados por último vêm primeiro: o ID cresce a cada cadastro.
 async function carregarTccs(busca) {
   const { itens, indices } = await carregarComRelacoes('tccs', busca, ['alunos', 'professores']);
@@ -34,7 +32,6 @@ function criarBotaoNovo() {
   return botao;
 }
 
-// Link para o PDF em nova aba, ou "—" quando o TCC não tem arquivo.
 function criarLinkDoPdf(tcc) {
   if (!tcc.arquivo) {
     return textoOuTraco(tcc.arquivo);
@@ -67,7 +64,7 @@ async function salvarStatus(tcc, select) {
 
   tcc.status = select.value;
   mostrarToast('Status alterado com sucesso.');
-  listagem.recarregar(); // busca os dados de novo e mantém a página atual
+  listagem.recarregar();
 }
 
 function criarSelectDeStatus(tcc) {

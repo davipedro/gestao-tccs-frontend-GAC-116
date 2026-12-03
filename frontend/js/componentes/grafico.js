@@ -65,7 +65,6 @@ function opcoesDeBarras(horizontal) {
   };
 }
 
-// Desenha um gráfico dentro de "elemento".
 //   tipo       'rosca', 'barras' (verticais) ou 'barras-horizontais'
 //   dados      [{ rotulo: 'Matemática', valor: 24 }]
 //   descricao  o que o gráfico mostra, para leitores de tela

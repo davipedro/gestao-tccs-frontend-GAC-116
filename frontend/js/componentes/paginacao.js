@@ -29,7 +29,6 @@ function criarBotao(numero, ativo, aoMudar) {
   return item;
 }
 
-// Desenha os botões das páginas dentro de "elemento".
 // Com uma página só (ou nenhuma), não desenha nada.
 export function desenharPaginacao(elemento, atual, totalPaginas, aoMudar) {
   elemento.replaceChildren();
