@@ -82,7 +82,7 @@ O endereço da API está em `frontend/js/config.js`, caso precise mudar.
 Em todas as telas:
 
 - avisos de carregando, de lista vazia e de erro (inclusive com o backend desligado);
-- listagens com 10 itens por página;
+- listagens com 20 itens por página;
 - layout adaptado para telas pequenas;
 - modo claro e escuro, pelo botão do menu, com a escolha lembrada pelo navegador.
 
