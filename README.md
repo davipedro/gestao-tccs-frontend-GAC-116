@@ -71,8 +71,8 @@ O endereço da API está em `frontend/js/config.js`, caso precise mudar.
 | Tela | Arquivo | O que faz |
 |---|---|---|
 | Dashboard | `index.html` | Cartões com o total e cada status, rosca por status, barras por orientador e um gráfico com o seletor "Agrupar por" (tipo, idioma, semestre, curso, departamento, unidade acadêmica ou coorientador) |
-| TCCs | `tccs.html` | Lista com busca por título e resumo, link para o PDF e alteração do status na própria linha |
-| Novo TCC | `tcc-novo.html` | Cadastro com validação dos campos obrigatórios e upload opcional de PDF |
+| TCCs | `tccs.html` | Lista com os cadastrados por último primeiro, busca por título e resumo, link para o PDF e alteração do status na própria linha |
+| Novo TCC | `tcc-novo.html` | Cadastro com validação dos campos obrigatórios, busca dentro das listas de aluno e professores e upload opcional de PDF |
 | Alunos | `alunos.html` | Lista com o curso de cada aluno e busca por nome ou matrícula |
 | Professores | `professores.html` | Lista com o departamento de cada professor e busca por nome |
 | Cursos | `cursos.html` | Lista com sigla e código |
