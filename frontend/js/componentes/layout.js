@@ -26,6 +26,34 @@ function criarItemDoMenu(link, arquivoAtual) {
   return item;
 }
 
+// Alterna entre claro e escuro e guarda a escolha para as outras páginas.
+function criarBotaoDeTema() {
+  const raiz = document.documentElement;
+
+  const botao = document.createElement('button');
+  botao.type = 'button';
+  botao.className = 'btn btn-outline-secondary btn-sm align-self-start align-self-lg-center';
+
+  function atualizar() {
+    const escuro = raiz.getAttribute('data-bs-theme') === 'dark';
+    const texto = escuro ? 'Usar modo claro' : 'Usar modo escuro';
+    botao.textContent = escuro ? '☀️' : '🌙';
+    botao.title = texto;
+    botao.setAttribute('aria-label', texto);
+  }
+
+  botao.addEventListener('click', () => {
+    const novo = raiz.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+    raiz.setAttribute('data-bs-theme', novo);
+    localStorage.setItem('tema', novo);
+    atualizar();
+    document.dispatchEvent(new CustomEvent('tema-alterado')); // os gráficos escutam
+  });
+
+  atualizar();
+  return botao;
+}
+
 // Desenha o menu em <header id="menu"> e devolve o <main id="conteudo">,
 // onde cada página coloca o seu conteúdo.
 // arquivoAtual: nome do HTML da página, para destacar o item no menu.
@@ -63,7 +91,7 @@ export function montarLayout(arquivoAtual) {
     lista.append(criarItemDoMenu(link, arquivoAtual));
   }
 
-  colapso.append(lista);
+  colapso.append(lista, criarBotaoDeTema());
   container.append(marca, botao, colapso);
   menu.replaceChildren(container);
 
