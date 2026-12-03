@@ -1,4 +1,3 @@
-// Tabela genérica.
 // colunas: [{ titulo: 'Nome', valor: (linha) => linha.nome }]
 // "valor" pode devolver texto ou um elemento HTML (por exemplo, um link ou um select).
 export function desenharTabela(elemento, colunas, linhas) {

@@ -1,4 +1,3 @@
-// Cadastro de TCC.
 import { montarLayout } from '../componentes/layout.js';
 import { mostrarCarregando, mostrarErro } from '../componentes/estados.js';
 import { mostrarToast } from '../componentes/toast.js';
@@ -16,7 +15,6 @@ function porNome(a, b) {
   return a.texto.localeCompare(b.texto, 'pt-BR');
 }
 
-// Opções dos selects de aluno e professores, em ordem alfabética.
 function montarOpcoes(alunos, professores, departamentos) {
   const siglas = new Map(departamentos.map((d) => [d.id, d.sigla]));
 
@@ -30,7 +28,6 @@ function montarOpcoes(alunos, professores, departamentos) {
   };
 }
 
-// Um item por campo do formulário, na ordem em que aparecem na tela.
 // comBusca: selects de aluno e professores, que têm listas longas.
 function definirCampos(opcoes) {
   return [
@@ -96,7 +93,6 @@ function desenharFormulario(opcoes) {
     alertaGeral.scrollIntoView({ block: 'nearest' });
   }
 
-  // Mostra os erros junto de cada campo e leva o foco ao primeiro.
   function mostrarErrosDosCampos(erros) {
     let primeiro = null;
     for (const [nome, mensagem] of Object.entries(erros)) {
@@ -204,7 +200,6 @@ function desenharCabecalho() {
   return cabecalho;
 }
 
-// Busca as listas dos selects (alunos, professores e departamentos) e mostra o formulário.
 async function carregar() {
   const area = document.createElement('div');
   conteudo.replaceChildren(desenharCabecalho(), area);

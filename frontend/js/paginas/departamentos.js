@@ -1,11 +1,9 @@
-// Listagem de departamentos.
 import { montarLayout } from '../componentes/layout.js';
 import { montarListagem } from '../componentes/pagina-listagem.js';
 import { carregarComRelacoes, campoPorId } from '../dados/juncoes.js';
 
 const conteudo = montarLayout('departamentos.html');
 
-// Busca os departamentos e troca o ID da unidade acadêmica pelo nome.
 async function carregarDepartamentos() {
   const { itens, indices } = await carregarComRelacoes('departamentos', '', ['unidades-academicas']);
 

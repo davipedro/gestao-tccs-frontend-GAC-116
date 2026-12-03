@@ -3,7 +3,6 @@
 // Nunca fazemos um pedido por linha.
 import { listar } from '../api.js';
 
-// Transforma uma lista em um mapa: ID -> registro.
 export function indexarPorId(lista) {
   const indice = new Map();
   for (const registro of lista) {
@@ -29,7 +28,6 @@ export async function carregarComRelacoes(principal, busca, relacionados) {
   return { itens, indices };
 }
 
-// Devolve o campo de um registro pelo ID, ou "—" se não existir.
 export function campoPorId(indice, id, campo = 'nome') {
   const registro = indice.get(id);
   return registro ? registro[campo] : '—';
