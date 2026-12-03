@@ -1,11 +1,9 @@
-// Listagem de professores.
 import { montarLayout } from '../componentes/layout.js';
 import { montarListagem } from '../componentes/pagina-listagem.js';
 import { carregarComRelacoes, campoPorId } from '../dados/juncoes.js';
 
 const conteudo = montarLayout('professores.html');
 
-// Busca os professores e troca o ID do departamento pelo nome.
 async function carregarProfessores(busca) {
   const { itens, indices } = await carregarComRelacoes('professores', busca, ['departamentos']);
 

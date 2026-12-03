@@ -1,4 +1,3 @@
-// Listagem de cursos.
 import { montarLayout } from '../componentes/layout.js';
 import { montarListagem } from '../componentes/pagina-listagem.js';
 import { listar } from '../api.js';

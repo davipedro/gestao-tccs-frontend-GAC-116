@@ -1,4 +1,3 @@
-// Dashboard: estatísticas dos TCCs.
 import { montarLayout } from '../componentes/layout.js';
 import { mostrarCarregando, mostrarVazio, mostrarErro } from '../componentes/estados.js';
 import { desenharGrafico } from '../componentes/grafico.js';
@@ -129,7 +128,6 @@ function criarSeletor() {
   return { grupo, select };
 }
 
-// Desenha os cartões e os três gráficos a partir da mesma resposta.
 function desenharDashboard(estatisticas) {
   const seletor = criarSeletor();
   const porStatus = criarPainel('Por status', 'col-lg-5');

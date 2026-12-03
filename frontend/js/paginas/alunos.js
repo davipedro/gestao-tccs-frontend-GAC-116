@@ -1,11 +1,9 @@
-// Listagem de alunos.
 import { montarLayout } from '../componentes/layout.js';
 import { montarListagem } from '../componentes/pagina-listagem.js';
 import { carregarComRelacoes, campoPorId } from '../dados/juncoes.js';
 
 const conteudo = montarLayout('alunos.html');
 
-// Busca os alunos e troca o ID do curso pelo nome.
 async function carregarAlunos(busca) {
   const { itens, indices } = await carregarComRelacoes('alunos', busca, ['cursos']);
 

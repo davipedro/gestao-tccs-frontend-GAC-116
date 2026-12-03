@@ -1,5 +1,3 @@
-// Validações do formulário de cadastro de TCC.
-
 // Campos que o backend exige. Coorientador, semestre e arquivo são opcionais.
 export const OBRIGATORIOS = [
   'titulo',
