@@ -13,14 +13,17 @@ const conteudo = montarLayout('tccs.html');
 const emEnvio = new Map();
 
 // Busca os TCCs e troca os IDs de aluno e orientador pelos nomes.
+// Os cadastrados por último vêm primeiro: o ID cresce a cada cadastro.
 async function carregarTccs(busca) {
   const { itens, indices } = await carregarComRelacoes('tccs', busca, ['alunos', 'professores']);
 
-  return itens.map((tcc) => ({
-    ...tcc,
-    nomeDoAluno: campoPorId(indices.alunos, tcc.aluno),
-    nomeDoOrientador: campoPorId(indices.professores, tcc.orientador),
-  }));
+  return itens
+    .map((tcc) => ({
+      ...tcc,
+      nomeDoAluno: campoPorId(indices.alunos, tcc.aluno),
+      nomeDoOrientador: campoPorId(indices.professores, tcc.orientador),
+    }))
+    .sort((a, b) => b.id - a.id);
 }
 
 function criarBotaoNovo() {
