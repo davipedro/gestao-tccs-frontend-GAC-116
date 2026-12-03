@@ -4,6 +4,29 @@ import { mostrarVazio } from './estados.js';
 const ALTURA_PADRAO = 300;
 const ALTURA_POR_BARRA = 36;
 
+// O Chart.js não segue o tema do Bootstrap sozinho: copiamos as cores atuais
+// para os textos, as linhas de grade e a separação das fatias.
+function aplicarCoresDoTema(grafico) {
+  const estilo = getComputedStyle(document.documentElement);
+  const cor = (variavel) => estilo.getPropertyValue(variavel).trim();
+
+  if (grafico.config.type === 'doughnut') {
+    grafico.options.plugins.legend.labels.color = cor('--bs-secondary-color');
+    grafico.data.datasets[0].borderColor = cor('--bs-body-bg');
+  } else {
+    for (const eixo of [grafico.options.scales.x, grafico.options.scales.y]) {
+      eixo.ticks.color = cor('--bs-secondary-color');
+      eixo.grid.color = cor('--bs-border-color');
+    }
+  }
+  grafico.update();
+}
+
+// Ao trocar o tema, repinta os gráficos que já estão na tela.
+document.addEventListener('tema-alterado', () => {
+  Object.values(Chart.instances).forEach(aplicarCoresDoTema);
+});
+
 // Quebra um nome longo em várias linhas, para caber no eixo em telas pequenas.
 function quebrarEmLinhas(texto, maximo) {
   const linhas = [];
@@ -73,7 +96,7 @@ export function desenharGrafico(elemento, tipo, dados, descricao) {
 
   const opcoes = rosca ? { plugins: { legend: { position: 'bottom' } } } : opcoesDeBarras(horizontal);
 
-  return new Chart(tela, {
+  const grafico = new Chart(tela, {
     type: rosca ? 'doughnut' : 'bar',
     data: {
       labels: dados.map((item) => item.rotulo),
@@ -81,4 +104,6 @@ export function desenharGrafico(elemento, tipo, dados, descricao) {
     },
     options: { ...opcoes, responsive: true, maintainAspectRatio: false },
   });
+  aplicarCoresDoTema(grafico);
+  return grafico;
 }
