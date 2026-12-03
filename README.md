@@ -65,3 +65,54 @@ Abra `http://127.0.0.1:5500` no navegador. O backend precisa estar ligado, senã
 mostram a mensagem "Não foi possível conectar ao servidor".
 
 O endereço da API está em `frontend/js/config.js`, caso precise mudar.
+
+## Funcionalidades
+
+| Tela | Arquivo | O que faz |
+|---|---|---|
+| Dashboard | `index.html` | Cartões com o total e cada status, rosca por status, barras por orientador e um gráfico com o seletor "Agrupar por" (tipo, idioma, semestre, curso, departamento, unidade acadêmica ou coorientador) |
+| TCCs | `tccs.html` | Lista com busca por título e resumo, link para o PDF e alteração do status na própria linha |
+| Novo TCC | `tcc-novo.html` | Cadastro com validação dos campos obrigatórios e upload opcional de PDF |
+| Alunos | `alunos.html` | Lista com o curso de cada aluno e busca por nome ou matrícula |
+| Professores | `professores.html` | Lista com o departamento de cada professor e busca por nome |
+| Cursos | `cursos.html` | Lista com sigla e código |
+| Departamentos | `departamentos.html` | Lista com a unidade acadêmica |
+| Unidades Acadêmicas | `unidades-academicas.html` | Lista com a sigla |
+
+Em todas as telas:
+
+- avisos de carregando, de lista vazia e de erro (inclusive com o backend desligado);
+- listagens com 10 itens por página;
+- layout adaptado para telas pequenas.
+
+Como o front usa a API:
+
+- A API devolve só o ID dos registros relacionados. O front busca cada lista uma vez e troca os
+  IDs por nomes (`js/dados/juncoes.js`), sem um pedido por linha.
+- Alunos, professores e TCCs são buscados pela API (`?search=`). Cursos, departamentos e unidades
+  acadêmicas são filtrados no navegador, porque a API não oferece busca para eles.
+- A API não pagina: a paginação é feita no navegador.
+- O upload aceita arquivos com extensão `.pdf`. O front não confere o conteúdo do arquivo.
+
+## Estrutura de pastas
+
+```text
+backend/                     # API em Django REST Framework (fornecida pelo professor)
+frontend/
+├── index.html               # dashboard
+├── tccs.html                # listagem de TCCs
+├── tcc-novo.html            # cadastro de TCC
+├── alunos.html
+├── professores.html
+├── cursos.html
+├── departamentos.html
+├── unidades-academicas.html
+├── css/estilos.css          # ajustes sobre o Bootstrap
+└── js/
+    ├── config.js            # endereço da API
+    ├── api.js               # único ponto de acesso ao backend
+    ├── dados/juncoes.js     # troca IDs por nomes
+    ├── componentes/         # menu, listagem, tabela, busca, paginação, avisos, campos e gráfico
+    ├── paginas/             # um arquivo por página (dashboard.js para o index.html)
+    └── utils/               # listas fixas, formatação e validação
+```
