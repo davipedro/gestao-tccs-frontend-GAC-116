@@ -25,6 +25,7 @@ export function montarListagem(opcoes) {
   let itens = [];
   let termo = '';
   let pagina = 1;
+  let carregado = false; // há dados para mostrar (falso enquanto carrega ou após erro)
   let numeroDoPedido = 0; // descarta respostas antigas se o usuário digitar rápido
 
   const cabecalho = document.createElement('div');
@@ -94,6 +95,7 @@ export function montarListagem(opcoes) {
     const meuPedido = numeroDoPedido;
 
     if (comIndicador) {
+      carregado = false;
       limparTabela();
       mostrarCarregando(areaEstado);
     }
@@ -104,11 +106,13 @@ export function montarListagem(opcoes) {
         return;
       }
       itens = resultado;
+      carregado = true;
       desenhar();
     } catch (erro) {
       if (meuPedido !== numeroDoPedido) {
         return;
       }
+      carregado = false;
       limparTabela();
       mostrarErro(areaEstado, erro.message, () => carregarDados(true));
     }
@@ -117,10 +121,11 @@ export function montarListagem(opcoes) {
   criarBusca(areaBusca, opcoes.placeholderBusca, (texto) => {
     termo = texto;
     pagina = 1;
-    if (buscaNoNavegador) {
-      desenhar();
-    } else {
+    if (!buscaNoNavegador) {
       carregarDados(false);
+    } else if (carregado) {
+      // sem dados, mantém o carregando ou o erro na tela
+      desenhar();
     }
   });
 
