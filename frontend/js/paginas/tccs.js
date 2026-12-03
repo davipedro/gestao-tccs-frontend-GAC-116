@@ -1,10 +1,16 @@
 // Listagem de TCCs.
 import { montarLayout } from '../componentes/layout.js';
 import { montarListagem } from '../componentes/pagina-listagem.js';
+import { mostrarToast } from '../componentes/toast.js';
 import { carregarComRelacoes, campoPorId } from '../dados/juncoes.js';
-import { textoOuTraco } from '../utils/formatadores.js';
+import { alterarStatus } from '../api.js';
+import { STATUS, textoOuTraco } from '../utils/formatadores.js';
 
 const conteudo = montarLayout('tccs.html');
+
+// Selects com envio em andamento: ID do TCC -> <select>. Se a tabela for redesenhada
+// antes da resposta, o mesmo elemento volta para a linha, ainda desabilitado.
+const emEnvio = new Map();
 
 // Busca os TCCs e troca os IDs de aluno e orientador pelos nomes.
 async function carregarTccs(busca) {
@@ -40,7 +46,49 @@ function criarLinkDoPdf(tcc) {
   return link;
 }
 
-montarListagem({
+// Envia o novo status. Se der erro, o select volta ao valor anterior.
+async function salvarStatus(tcc, select) {
+  emEnvio.set(tcc.id, select);
+  select.disabled = true;
+
+  try {
+    await alterarStatus(tcc.id, select.value);
+  } catch (erro) {
+    select.value = tcc.status;
+    mostrarToast(`Não foi possível alterar o status. ${erro.message}`, 'danger');
+    return;
+  } finally {
+    select.disabled = false;
+    emEnvio.delete(tcc.id);
+  }
+
+  tcc.status = select.value;
+  mostrarToast('Status alterado com sucesso.');
+  listagem.recarregar(); // busca os dados de novo e mantém a página atual
+}
+
+function criarSelectDeStatus(tcc) {
+  if (emEnvio.has(tcc.id)) {
+    return emEnvio.get(tcc.id);
+  }
+
+  const select = document.createElement('select');
+  select.className = 'form-select form-select-sm';
+  select.setAttribute('aria-label', `Status de ${tcc.titulo}`);
+
+  for (const status of STATUS) {
+    const opcao = document.createElement('option');
+    opcao.value = status.codigo;
+    opcao.textContent = status.nome;
+    select.append(opcao);
+  }
+  select.value = tcc.status;
+
+  select.addEventListener('change', () => salvarStatus(tcc, select));
+  return select;
+}
+
+const listagem = montarListagem({
   elemento: conteudo,
   titulo: 'TCCs',
   placeholderBusca: 'Buscar por título ou resumo...',
@@ -51,7 +99,7 @@ montarListagem({
     { titulo: 'Aluno', valor: (tcc) => tcc.nomeDoAluno },
     { titulo: 'Orientador', valor: (tcc) => tcc.nomeDoOrientador },
     { titulo: 'Tipo', valor: (tcc) => textoOuTraco(tcc.tipo_display) },
-    { titulo: 'Status', valor: (tcc) => textoOuTraco(tcc.status_display) },
+    { titulo: 'Status', valor: criarSelectDeStatus },
     { titulo: 'PDF', valor: criarLinkDoPdf },
   ],
 });
