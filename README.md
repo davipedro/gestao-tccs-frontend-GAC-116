@@ -83,7 +83,8 @@ Em todas as telas:
 
 - avisos de carregando, de lista vazia e de erro (inclusive com o backend desligado);
 - listagens com 10 itens por página;
-- layout adaptado para telas pequenas.
+- layout adaptado para telas pequenas;
+- modo claro e escuro, pelo botão do menu, com a escolha lembrada pelo navegador.
 
 Como o front usa a API:
 
@@ -110,6 +111,7 @@ frontend/
 ├── css/estilos.css          # ajustes sobre o Bootstrap
 └── js/
     ├── config.js            # endereço da API
+    ├── tema.js              # aplica o modo claro ou escuro ao abrir a página
     ├── api.js               # único ponto de acesso ao backend
     ├── dados/juncoes.js     # troca IDs por nomes
     ├── componentes/         # menu, listagem, tabela, busca, paginação, avisos, campos e gráfico
