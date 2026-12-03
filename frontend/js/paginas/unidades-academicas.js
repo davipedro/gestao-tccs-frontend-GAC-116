@@ -1,14 +1,19 @@
-// Página provisória: será substituída pela tela de Unidades Acadêmicas.
+// Listagem de unidades acadêmicas.
 import { montarLayout } from '../componentes/layout.js';
+import { montarListagem } from '../componentes/pagina-listagem.js';
+import { listar } from '../api.js';
 
 const conteudo = montarLayout('unidades-academicas.html');
 
-const titulo = document.createElement('h1');
-titulo.className = 'h3';
-titulo.textContent = 'Unidades Acadêmicas';
-
-const aviso = document.createElement('p');
-aviso.className = 'text-body-secondary';
-aviso.textContent = 'Em construção.';
-
-conteudo.replaceChildren(titulo, aviso);
+montarListagem({
+  elemento: conteudo,
+  titulo: 'Unidades Acadêmicas',
+  placeholderBusca: 'Buscar por nome ou sigla...',
+  carregar: () => listar('unidades-academicas'),
+  // A API não tem ?search= para unidades acadêmicas: a busca é feita no navegador.
+  textoParaBusca: (unidade) => `${unidade.nome} ${unidade.sigla}`,
+  colunas: [
+    { titulo: 'Nome', valor: (unidade) => unidade.nome },
+    { titulo: 'Sigla', valor: (unidade) => unidade.sigla },
+  ],
+});
