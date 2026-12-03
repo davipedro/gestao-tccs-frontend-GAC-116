@@ -3,7 +3,7 @@ import { montarLayout } from '../componentes/layout.js';
 import { mostrarCarregando, mostrarErro } from '../componentes/estados.js';
 import { mostrarToast } from '../componentes/toast.js';
 import {
-  criarCampo, criarEntrada, criarAreaDeTexto, criarSelect, criarCampoDeArquivo,
+  criarCampo, criarCampoComBusca, criarEntrada, criarAreaDeTexto, criarSelect, criarCampoDeArquivo,
 } from '../componentes/campos.js';
 import { listar, criarTcc, ErroApi } from '../api.js';
 import { TIPOS, IDIOMAS, SEMESTRES } from '../utils/formatadores.js';
@@ -31,6 +31,7 @@ function montarOpcoes(alunos, professores, departamentos) {
 }
 
 // Um item por campo do formulário, na ordem em que aparecem na tela.
+// comBusca: selects de aluno e professores, que têm listas longas.
 function definirCampos(opcoes) {
   return [
     { nome: 'titulo', rotulo: 'Título', largura: 'col-12', controle: criarEntrada('titulo', 'text', 255) },
@@ -38,12 +39,12 @@ function definirCampos(opcoes) {
     { nome: 'palavras_chave', rotulo: 'Palavras-chave', largura: 'col-12', controle: criarEntrada('palavras_chave', 'text', 255) },
     { nome: 'tipo', rotulo: 'Tipo', largura: 'col-md-6', controle: criarSelect('tipo', TIPOS) },
     { nome: 'idioma', rotulo: 'Idioma', largura: 'col-md-6', controle: criarSelect('idioma', IDIOMAS) },
-    { nome: 'aluno', rotulo: 'Aluno', largura: 'col-12', controle: criarSelect('aluno', opcoes.alunos) },
-    { nome: 'orientador', rotulo: 'Orientador', largura: 'col-md-6', controle: criarSelect('orientador', opcoes.professores) },
-    { nome: 'coorientador', rotulo: 'Coorientador', largura: 'col-md-6', controle: criarSelect('coorientador', opcoes.professores, 'Nenhum') },
-    { nome: 'presidente', rotulo: 'Presidente da banca', largura: 'col-12', controle: criarSelect('presidente', opcoes.professores) },
-    { nome: 'primeiro_membro', rotulo: '1º membro da banca', largura: 'col-md-6', controle: criarSelect('primeiro_membro', opcoes.professores) },
-    { nome: 'segundo_membro', rotulo: '2º membro da banca', largura: 'col-md-6', controle: criarSelect('segundo_membro', opcoes.professores) },
+    { nome: 'aluno', comBusca: true, rotulo: 'Aluno', largura: 'col-12', controle: criarSelect('aluno', opcoes.alunos) },
+    { nome: 'orientador', comBusca: true, rotulo: 'Orientador', largura: 'col-md-6', controle: criarSelect('orientador', opcoes.professores) },
+    { nome: 'coorientador', comBusca: true, rotulo: 'Coorientador', largura: 'col-md-6', controle: criarSelect('coorientador', opcoes.professores, 'Nenhum') },
+    { nome: 'presidente', comBusca: true, rotulo: 'Presidente da banca', largura: 'col-12', controle: criarSelect('presidente', opcoes.professores) },
+    { nome: 'primeiro_membro', comBusca: true, rotulo: '1º membro da banca', largura: 'col-md-6', controle: criarSelect('primeiro_membro', opcoes.professores) },
+    { nome: 'segundo_membro', comBusca: true, rotulo: '2º membro da banca', largura: 'col-md-6', controle: criarSelect('segundo_membro', opcoes.professores) },
     { nome: 'semestre_letivo_defesa', rotulo: 'Semestre da defesa', largura: 'col-md-6', controle: criarSelect('semestre_letivo_defesa', SEMESTRES, 'Não informado') },
     { nome: 'arquivo', rotulo: 'Arquivo PDF', largura: 'col-md-6', controle: criarCampoDeArquivo('arquivo', '.pdf,application/pdf') },
   ];
@@ -65,7 +66,8 @@ function desenharFormulario(opcoes) {
   // nome do campo -> { controle, grupo, mostrarErro, limparErro }
   const campos = {};
   for (const definicao of definicoes) {
-    const campo = criarCampo(definicao.rotulo, definicao.controle, OBRIGATORIOS.includes(definicao.nome));
+    const montar = definicao.comBusca ? criarCampoComBusca : criarCampo;
+    const campo = montar(definicao.rotulo, definicao.controle, OBRIGATORIOS.includes(definicao.nome));
     campos[definicao.nome] = { controle: definicao.controle, ...campo };
 
     const coluna = document.createElement('div');
@@ -99,7 +101,7 @@ function desenharFormulario(opcoes) {
     let primeiro = null;
     for (const [nome, mensagem] of Object.entries(erros)) {
       campos[nome].mostrarErro(mensagem);
-      primeiro = primeiro || campos[nome].controle;
+      primeiro = primeiro || campos[nome].foco || campos[nome].controle;
     }
     primeiro.focus();
   }
@@ -173,6 +175,7 @@ function desenharFormulario(opcoes) {
       await criarTcc(montarFormData(valores, arquivo));
       mostrarToast('TCC cadastrado com sucesso.');
       formulario.reset();
+      Object.values(campos).forEach((campo) => campo.atualizar?.()); // limpa o texto das listas
     } catch (erro) {
       tratarErro(erro);
     } finally {
