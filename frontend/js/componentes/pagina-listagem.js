@@ -5,7 +5,7 @@ import { mostrarCarregando, mostrarVazio, mostrarErro } from './estados.js';
 import { desenharTabela } from './tabela.js';
 import { fatiar, desenharPaginacao } from './paginacao.js';
 
-const POR_PAGINA = 10;
+const POR_PAGINA = 20;
 
 // opcoes:
 //   elemento         onde desenhar (o <main> devolvido por montarLayout)
